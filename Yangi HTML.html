@@ -1,0 +1,657 @@
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  New Content
+</body>
+</html> 
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beshqozon - O'zbek taomlari va yetkazib berish</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --text: #1c1b18;
+      --muted: #66635b;
+      --accent: #d97706;
+      --border: #e5e2dc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Hero Banner */
+    .hero {
+      margin-top: 20px;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      height: 260px;
+      background: #2b2118;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.65;
+    }
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 24px 32px;
+      color: #fff;
+      max-width: 620px;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      opacity: 0.95;
+    }
+
+    /* Category Bar */
+    .categories {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+
+    .category-list {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      white-space: nowrap;
+    }
+
+    .category-list a {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    .category-list a.active {
+      background: var(--text);
+      color: #fff;
+    }
+
+    /* Menu & Promo Sections */
+    main {
+      padding: 28px 0 48px;
+    }
+
+    .menu-section {
+      margin-bottom: 36px;
+      scroll-margin-top: 84px;
+    }
+
+    .menu-section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+    }
+
+    .promo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .promo-card {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .promo-card h3 {
+      font-size: 1.1rem;
+    }
+
+    .promo-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 170px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #efeae1;
+      margin-bottom: 10px;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .card-weight {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-top: 2px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    footer h3 {
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 6px;
+    }
+
+    footer a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .copyright {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="/uz" class="brand">
+        <span class="brand-logo">BQ</span>
+        <span>Beshqozon</span>
+      </a>
+
+      <nav aria-label="Asosiy menyu">
+        <ul>
+          <li><a href="#menu">Menyu</a></li>
+          <li><a href="#promotions">Aksiyalar</a></li>
+          <li><a href="#about">Biz haqimizda</a></li>
+          <li><a href="#contacts">Aloqa</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:1440" class="btn">☎️ 1440</a>
+        <button type="button" class="btn">Buyurtma turi</button>
+        <button type="button" class="btn btn-primary" aria-label="Savat">Savat (0)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <img
+        src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=1400&q=80"
+        alt="O'zbek milliy palovi katta qozonda"
+      />
+      <div class="hero-content">
+        <h1>Toshkentdagi haqiqiy o'zbek palovi</h1>
+        <p>Katta qozonlarda ochiq olovda pishirilgan an'anaviy osh va issiq nonlar yetkazib berish xizmati.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="categories">
+    <div class="container">
+      <ul class="category-list">
+        <li><a href="#promotions">Aksiyalar</a></li>
+        <li><a href="#popular" class="active">Bugun ommabop</a></li>
+        <li><a href="#sets">Setlar</a></li>
+        <li><a href="#toy-oshi">To'y oshi</a></li>
+        <li><a href="#choyxona-oshi">Choyxona oshi</a></li>
+        <li><a href="#samarqand-oshi">Samarqand zig'ir osh</a></li>
+        <li><a href="#devzira-osh">Devzira osh</a></li>
+        <li><a href="#somsa">Somsa</a></li>
+        <li><a href="#salatlar">Salatlar</a></li>
+        <li><a href="#ichimliklar">Ichimliklar</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main id="menu" class="container">
+    <section id="promotions" class="menu-section">
+      <h2>Aksiyalar</h2>
+      <div class="promo-grid">
+        <article class="promo-card">
+          <div>
+            <span class="promo-badge">MAXSUS TAKLIF</span>
+            <h3>Ofis set + choy sovg'a</h3>
+            <p>Ofis set buyurtma qilinganda issiq choy va qo'shimcha non bepul taqdim etiladi.</p>
+          </div>
+          <a href="#sets" class="btn btn-primary" style="width: fit-content;">Setlarni ko'rish</a>
+        </article>
+
+        <article class="promo-card">
+          <div>
+            <span class="promo-badge">CHEGIRMA</span>
+            <h3>Juftlik set uchun 10% foyda</h3>
+            <p>Ikki kishilik tushlik yoki kechki ovqat uchun qulay tanlov.</p>
+          </div>
+          <a href="#sets" class="btn btn-primary" style="width: fit-content;">Buyurtma berish</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="popular" class="menu-section">
+      <h2>Bugun ommabop</h2>
+      <div class="product-grid">
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
+                alt="To'y oshi portsiya"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">To'y oshi portsiya</h3>
+            <p class="card-weight">450 g</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">53 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+                alt="Non butun"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">Non butun</h3>
+            <p class="card-weight">400 g</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">8 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80"
+                alt="Tuzlama assorti"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">Tuzlama assorti</h3>
+            <p class="card-weight">200 g</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">13 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+                alt="Achchiq-chuchuk salati"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">Achchiq-chuchuk</h3>
+            <p class="card-weight">350 g</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">13 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="sets" class="menu-section">
+      <h2>Setlar</h2>
+      <div class="product-grid">
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+                alt="Set 1"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">Set 1</h3>
+            <p class="card-weight">450 g</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">80 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=800&q=80"
+                alt="Juftlik set"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">Juftlik set</h3>
+            <p class="card-weight">900 g</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">154 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80"
+                alt="TRIO set"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">TRIO set</h3>
+            <p class="card-weight">1,4 kg</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">211 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+                alt="Ofis set"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">Ofis set</h3>
+            <p class="card-weight">1,8 kg</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">285 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="toy-oshi" class="menu-section">
+      <h2>To'y oshi</h2>
+      <div class="product-grid">
+        <article class="card">
+          <div>
+            <div class="card-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80"
+                alt="To'y oshi 1 kg"
+                loading="lazy"
+              />
+            </div>
+            <h3 class="card-title">To'y oshi 1 kg</h3>
+            <p class="card-weight">1 kg</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">122 000 so'm</span>
+            <button type="button" class="btn btn-primary">Qo'shish</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div id="about">
+          <h3>Beshqozon</h3>
+          <p>
+            An'anaviy o'zbek taomlari va palov turlari taklif etiladigan restoranlar tarmog'i.
+          </p>
+        </div>
+
+        <div>
+          <h3>Kompaniya haqida</h3>
+          <ul>
+            <li><a href="#about">Biz haqimizda</a></li>
+            <li><a href="#menu">Menyu</a></li>
+            <li><a href="#promotions">Aksiyalar</a></li>
+            <li><a href="#contacts">Aloqa</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Ma'lumotlar</h3>
+          <ul>
+            <li><a href="#">Yetkazib berish</a></li>
+            <li><a href="#">To'lov</a></li>
+            <li><a href="#">Maxfiylik siyosati</a></li>
+            <li><a href="#">Foydalanish shartlari</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Bizning ijtimoiy tarmoqlar</h3>
+          <ul>
+            <li><a href="tel:1440">Telefon: 1440</a></li>
+            <li><a href="mailto:info@beshqozon.uz">info@beshqozon.uz</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 Beshqozon. Barcha huquqlar himoyalangan.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
